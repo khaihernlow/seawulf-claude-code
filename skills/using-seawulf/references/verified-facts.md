@@ -43,6 +43,10 @@ cluster's own answer is used and the disagreement is noted. Refresh with `script
 | NVwulf: one 20 GB user quota over all of /lustre (home + scratch); over quota puts the account on `reducequotablock-qos` and jobs pend with `QOSMaxJobsPerUserLimit`; `sbatch --test-only` doesn't show it | Verified 2026-11-20 |
 | NVwulf: after dropping under quota (27.4 GB to 19.6 GB), the `reducequotablock` QOS was still applied minutes later | Verified 2026-11-20 |
 | NVwulf debug queues allow 2 h (the docs say 1 h) | Verified with `scontrol` 2026-11-20 |
+| NVwulf has only GPU queues (b40x4, h200x4, h200x8 and their debug/-long variants) | Verified with `sinfo -s` 2026-12-05 |
+| NVwulf emails the user (cc hpc_admins) when a job's GPUs average under 20% over an hour, and says it lowers future priority | Seen 2026-12-05 (five download jobs on b40x4) |
+| A Hugging Face download can stall for hours with no error; a fresh attempt resumes from the cache | Seen 2026-12-05 on NVwulf |
+| RCI helpdesk form: Name, Email, Phone (optional), Net ID, Help Topic, then Issue Summary and a rich-text Details box, attachments, CAPTCHA | Seen 2026-12-05 |
 | `scripts/sw start` (0.4.0 code) opens a session; works against NVwulf with `SW_HOST=nvwulf` | Verified 2026-11-20 |
 | Globus via `module load globus/3.15.0` on milan, personal endpoint | Docs |
 | The login banner restricts using SBU computing to train AI models for entities headquartered in listed countries | Seen on login 2026-11-20 |

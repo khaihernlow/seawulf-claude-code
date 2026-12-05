@@ -45,6 +45,14 @@ NVwulf is a separate cluster for GPU and AI work, with its own login, home, stor
 - **Load on 2026-11-20 evening:** H200 queues were heavily oversubscribed (h200x4: 3 running, 108 waiting). Blackwell was moderate (b40x4: 7 running, 28 waiting), and the debug queues were empty. Check before choosing: `squeue -h -p <queue> -t PD | wc -l`.
 - GPUs are requested with `--gres=gpu:N`; the GPU type is set by the queue.
 
+## Idle GPUs are flagged, and there is no CPU queue
+
+- **Every NVwulf queue is a GPU queue** (`sinfo -s`, 2026-12-05): b40x4, h200x4 and h200x8, each with debug and `-long` variants. There is nowhere to run a CPU-only job without holding a GPU.
+- **RCI monitors GPU use.** A job whose GPUs average under 20% over six samples in an hour gets an email to the user (cc `hpc_admins`) naming the job, node and GPU, and the email says under-use of past and running jobs **lowers the priority of new jobs**. Seen 2026-12-05: one email per download job, each sent about an hour after the job started.
+- So **don't submit CPU-only work as a job on NVwulf**: downloads, unpacking, preprocessing and post-processing all leave the GPU at 0%. Do light, network-bound work on the login node (3 CPUs, 15 GB), and fold short CPU steps into the GPU job itself. A large download can run there in the background so it survives the session ending: `setsid nohup nice -n 10 <cmd> > log 2>&1 < /dev/null &`. On 2026-12-05, finishing an interrupted download of an ~860 GB model on the login node worked. RCI hasn't said whether long login-node downloads are welcome, so for very large or repeated ones, ask them (see [getting-help.md](getting-help.md)).
+- **Cap each download attempt** (`timeout 1h ...` in a retry loop). A Hugging Face download stalled on its last file for 4.5 hours with no error and no progress until the job's time limit (2026-12-05); a fresh attempt finished it in seconds. Finished files stay in the cache, so a retry resumes.
+- For a whole-node job that idles while the model loads, a few minutes is fine; the email needs an hour under 20%.
+
 ## Software
 
 - Environment Modules 4.5, as on SeaWulf, but a different set. Notable:

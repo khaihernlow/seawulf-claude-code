@@ -4,6 +4,23 @@
 submit one or log in to the helpdesk. Hand the user a ready-to-paste draft and the link.
 
 - Helpdesk: https://iacs.supportsystem.com/ (web form; RCI lists no support email)
+
+## The form (as of 2026-12-05)
+
+The user fills in **Name**, **Email**, **Phone** (optional) and **Net ID** themselves, so leave them out of the
+draft. Then:
+
+- **Help Topic**, a dropdown with exactly these choices: Access Issue · Feedback · General Inquiry · Report a
+  Problem · Request a Project Number · Request a Project Number - NVwulf · Request a Project Number(Ookami) ·
+  Request access to Gaussian (G16) software · Request an Account for NVwulf · Request an Account for Ookami ·
+  Request an Account for SeaWulf · Request RPX CIFS Share(RPX Only) · Request Shared Storage · Software
+  install requests. Questions and advice → **General Inquiry**; something broken (failed jobs, blocks, slow
+  transfers) → **Report a Problem**.
+- Choosing a topic shows **Issue Summary** (a short one-line box: keep it under ~50 characters, e.g. "Large
+  model downloads on NVwulf") and a rich-text **Details** box, plus attachments and a CAPTCHA.
+- Write Details as **plain paragraphs**: no hard line breaks inside a paragraph, no markdown, no code-block
+  formatting. Text pasted with wrapped lines comes out ragged in the editor. Ask the questions in sentences
+  rather than a numbered list.
 - For faster, informal help: RCI's virtual office hours (times on rci.stonybrook.edu's Events page)
 
 ## When a ticket is the right step
@@ -34,17 +51,26 @@ Gather the facts first with commands, not from memory: `sacct -j <id> --format=J
 
 ## Draft format
 
-Show the user the help topic, a subject line and the body, plainly:
+Show the user the help topic, the issue summary and the details, plainly. In chat, put the summary and the details
+each in its own code block so they copy cleanly, with the details as unwrapped paragraphs:
 
+Help topic: **Report a Problem**
+
+Issue summary:
 ```
-Help topic: <closest topic in the form>
-Subject: NVwulf jobs blocked by reducequotablock-qos after getting under quota
+NVwulf jobs still blocked after getting under quota
+```
 
-Cluster: NVwulf (login1). NetID: <netid>. Slurm account: <account>.
-Problem: every job pends with QOSMaxJobsPerUserLimit. My association is on reducequotablock-qos.
-I was over my 20 GB /lustre quota (27.4 GB); I'm now at 1.2 GB (lfs quota -h -u $USER /lustre), since <date/time>.
-Example job: <id>, debug-b40x4, 1 GPU, pending with QOSMaxJobsPerUserLimit.
+Details:
+```
+Hi,
+
+I'm on NVwulf (Slurm account <account>). Every job I submit pends with QOSMaxJobsPerUserLimit, and my association is on reducequotablock-qos. I was over my 20 GB /lustre quota (27.4 GB), but since <date/time> I'm at 1.2 GB according to lfs quota -h -u $USER /lustre. For example, job <id> (debug-b40x4, 1 GPU) is still pending with QOSMaxJobsPerUserLimit.
+
 Could you lift the block, or tell me when it clears automatically?
+
+Thanks,
+<name>
 ```
 
 Keep it short and factual: one problem per ticket, no guesses stated as facts, no passwords or tokens.

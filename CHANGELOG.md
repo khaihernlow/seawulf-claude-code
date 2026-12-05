@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.2 (2026-12-05)
+
+- NVwulf: every queue is a GPU queue, and RCI emails about (and lowers the priority of) jobs whose GPUs average under 20% for an hour. CPU-only work such as model downloads goes on the login node there, not in a job; each download attempt is capped, since a Hugging Face download stalled for hours with no error.
+- Tickets: the real helpdesk form (its help topics, Issue Summary and Details boxes), short summaries, and details written as plain paragraphs.
+
 ## 0.7.1 (2026-11-21)
 
 - Releases are published automatically when the plugin version changes (notes from this changelog).
