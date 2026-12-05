@@ -41,6 +41,7 @@ cluster's own answer is used and the disagreement is noted. Refresh with `script
 | OnDemand at sn-ood.seawulf.stonybrook.edu (Jupyter on CPU nodes, RStudio, MATLAB, code-server, vLLM/Ollama apps) | Docs |
 | NVwulf queues, hardware, defaults (1 CPU per GPU), per-user limits, billing weights (H200 100, Blackwell 50), modules (pytorch, vllm), Lustre paths | Verified 2026-11-20 on login1 (Slurm 23.02) |
 | NVwulf: one 20 GB user quota over all of /lustre (home + scratch); over quota puts the account on `reducequotablock-qos` and jobs pend with `QOSMaxJobsPerUserLimit`; `sbatch --test-only` doesn't show it | Verified 2026-11-20 |
+| NVwulf: files you own in project space count against the 20 GB user quota too (`lfs quota -u` 2.204T* of 20G; group quota 2.203T of 5T); writes past 20 GB were not refused and the QOS stayed `normal` | Verified 2026-12-05 |
 | NVwulf: after dropping under quota (27.4 GB to 19.6 GB), the `reducequotablock` QOS was still applied minutes later | Verified 2026-11-20 |
 | NVwulf debug queues allow 2 h (the docs say 1 h) | Verified with `scontrol` 2026-11-20 |
 | NVwulf has only GPU queues (b40x4, h200x4, h200x8 and their debug/-long variants) | Verified with `sinfo -s` 2026-12-05 |
