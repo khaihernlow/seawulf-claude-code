@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.3 (2026-12-08)
+
+- NVwulf: the b40 queues take jobs that ask for no GPU (RCI ticket #163988, verified), so downloads and other CPU-only work can run as a job there without `--gres`. RCI also approves downloads on the login node in `tmux`.
+- NVwulf: files you own in project space count against the 20 GB user quota too.
+
 ## 0.7.2 (2026-12-05)
 
 - NVwulf: every queue is a GPU queue, and RCI emails about (and lowers the priority of) jobs whose GPUs average under 20% for an hour. CPU-only work such as model downloads goes on the login node there, not in a job; each download attempt is capped, since a Hugging Face download stalled for hours with no error.

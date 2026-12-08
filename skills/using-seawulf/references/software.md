@@ -68,7 +68,7 @@ This worked in a batch job on 2026-11-20 with no other setup (`module load anaco
 - Install the pip wheels in the env, for example `pip install torch` or `pip install vllm`. They bring their own CUDA runtime and only need the node's driver. Loading a `cuda*` module isn't needed unless you compile CUDA code.
 - Keep heavyweight stacks in **separate envs**. vLLM pins its own torch, so installing it into a working torch env replaces that torch.
 - Installs run on the login node; it has internet. **Test on a GPU node**, since the login node has no GPU. `python -c "import torch; print(torch.cuda.is_available())"` belongs inside a GPU job.
-- Compute nodes reached huggingface.co and pypi.org when tested on 2026-11-20. Still, downloading weights in a separate CPU job (or on the login node) keeps GPU time for GPU work; run GPU jobs with `HF_HUB_OFFLINE=1`. **On NVwulf there is no CPU queue**, so a separate download job holds a GPU at 0% and gets flagged: download on the login node there (see [nvwulf.md](nvwulf.md)).
+- Compute nodes reached huggingface.co and pypi.org when tested on 2026-11-20. Still, downloading weights in a separate CPU job (or on the login node) keeps GPU time for GPU work; run GPU jobs with `HF_HUB_OFFLINE=1`. **On NVwulf, don't let the download job ask for a GPU**: one held at 0% gets flagged. Submit it to `b40x4` without `--gres` (zero-GPU jobs are allowed), or download on the login node (see [nvwulf.md](nvwulf.md)).
 
 ## 4. Containers
 

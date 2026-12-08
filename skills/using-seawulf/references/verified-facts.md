@@ -46,6 +46,7 @@ cluster's own answer is used and the disagreement is noted. Refresh with `script
 | NVwulf debug queues allow 2 h (the docs say 1 h) | Verified with `scontrol` 2026-11-20 |
 | NVwulf has only GPU queues (b40x4, h200x4, h200x8 and their debug/-long variants) | Verified with `sinfo -s` 2026-12-05 |
 | NVwulf emails the user (cc hpc_admins) when a job's GPUs average under 20% over an hour, and says it lowers future priority | Seen 2026-12-05 (five download jobs on b40x4) |
+| NVwulf b40x4 / b40x4-long take jobs with no GPU (no `--gres`): such a job ran with no GPU, billed per CPU, and reached huggingface.co; RCI approves this and login-node downloads in `tmux` | Verified 2026-12-08 (job 19803514; RCI ticket #163988) |
 | A Hugging Face download can stall for hours with no error; a fresh attempt resumes from the cache | Seen 2026-12-05 on NVwulf |
 | RCI helpdesk form: Name, Email, Phone (optional), Net ID, Help Topic, then Issue Summary and a rich-text Details box, attachments, CAPTCHA | Seen 2026-12-05 |
 | `scripts/sw start` (0.4.0 code) opens a session; works against NVwulf with `SW_HOST=nvwulf` | Verified 2026-11-20 |
