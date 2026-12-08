@@ -25,6 +25,6 @@ Quotas checked with `myquota` on 2026-11-20 (home 20 GB / 200,000 files, scratch
 | Files to and from a laptop, by hand | `scp file seawulf:/gpfs/scratch/<netid>/` or `rsync -av dir/ seawulf:/gpfs/scratch/<netid>/dir/`. Each is a new ssh connection, so a Duo push unless on the VPN or reusing a connection. With `DUO_PASSCODE=push` (see [connecting.md](connecting.md)) they don't need the Duo menu. In one test (Windows/WSL client), scp/sftp over a reused connection failed while plain ssh streaming worked: `tar cf - dir | ssh seawulf 'tar xf - -C /gpfs/scratch/<netid>'` |
 | Uploads without a terminal | Open OnDemand's file manager. Good for small files |
 | Large datasets | Globus. SeaWulf has no permanent endpoint: on milan1/milan2, run `module load globus/3.15.0`, then `globus login`, then `globus endpoint create --personal`, then `globusconnectpersonal` ([RCI Globus](https://rci.stonybrook.edu/docs/globus-file-transfer)) |
-| Downloads from the internet | `wget`/`curl`/`git`/`huggingface-cli` on the login node for modest sizes; a CPU job for big ones |
+| Downloads from the internet | `wget`/`curl`/`git`/`huggingface-cli` on the login node for modest sizes; a CPU job for big ones on SeaWulf. On NVwulf idle GPUs are flagged, so big downloads go in a `b40x4` job that asks for no GPU, or on the login node in `tmux` ([nvwulf.md](nvwulf.md)) |
 | Backups | RCI documents rclone ([backing up](https://rci.stonybrook.edu/docs/backing-rclone)) |
 | SeaWulf to NVwulf | Separate storage: run `rsync` **on NVwulf**, pulling from SeaWulf |

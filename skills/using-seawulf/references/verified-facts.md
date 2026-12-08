@@ -41,8 +41,14 @@ cluster's own answer is used and the disagreement is noted. Refresh with `script
 | OnDemand at sn-ood.seawulf.stonybrook.edu (Jupyter on CPU nodes, RStudio, MATLAB, code-server, vLLM/Ollama apps) | Docs |
 | NVwulf queues, hardware, defaults (1 CPU per GPU), per-user limits, billing weights (H200 100, Blackwell 50), modules (pytorch, vllm), Lustre paths | Verified 2026-11-20 on login1 (Slurm 23.02) |
 | NVwulf: one 20 GB user quota over all of /lustre (home + scratch); over quota puts the account on `reducequotablock-qos` and jobs pend with `QOSMaxJobsPerUserLimit`; `sbatch --test-only` doesn't show it | Verified 2026-11-20 |
+| NVwulf: files you own in project space count against the 20 GB user quota too (`lfs quota -u` 2.204T* of 20G; group quota 2.203T of 5T); writes past 20 GB were not refused and the QOS stayed `normal` | Verified 2026-12-05 |
 | NVwulf: after dropping under quota (27.4 GB to 19.6 GB), the `reducequotablock` QOS was still applied minutes later | Verified 2026-11-20 |
 | NVwulf debug queues allow 2 h (the docs say 1 h) | Verified with `scontrol` 2026-11-20 |
+| NVwulf has only GPU queues (b40x4, h200x4, h200x8 and their debug/-long variants) | Verified with `sinfo -s` 2026-12-05 |
+| NVwulf emails the user (cc hpc_admins) when a job's GPUs average under 20% over an hour, and says it lowers future priority | Seen 2026-12-05 (five download jobs on b40x4) |
+| NVwulf b40x4 / b40x4-long take jobs with no GPU (no `--gres`): such a job ran with no GPU, billed per CPU, and reached huggingface.co; RCI approves this and login-node downloads in `tmux` | Verified 2026-12-08 (job 19803514; RCI ticket #163988) |
+| A Hugging Face download can stall for hours with no error; a fresh attempt resumes from the cache | Seen 2026-12-05 on NVwulf |
+| RCI helpdesk form: Name, Email, Phone (optional), Net ID, Help Topic, then Issue Summary and a rich-text Details box, attachments, CAPTCHA | Seen 2026-12-05 |
 | `scripts/sw start` (0.4.0 code) opens a session; works against NVwulf with `SW_HOST=nvwulf` | Verified 2026-11-20 |
 | Globus via `module load globus/3.15.0` on milan, personal endpoint | Docs |
 | The login banner restricts using SBU computing to train AI models for entities headquartered in listed countries | Seen on login 2026-11-20 |
