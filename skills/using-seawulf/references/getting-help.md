@@ -47,7 +47,7 @@ already answers.
 
 Gather the facts first with commands, not from memory: `sacct -j <id> --format=JobID,State,ExitCode,Elapsed,NodeList`,
 `sacctmgr -n -P show assoc user=$USER format=Account,QOS`, quota (`myquota` on SeaWulf,
-`lfs quota -h -u $USER /lustre` on NVwulf).
+`du -sh /lustre/nvwulf/home/$USER` on NVwulf).
 
 ## Draft format
 
@@ -65,7 +65,7 @@ Details:
 ```
 Hi,
 
-I'm on NVwulf (Slurm account <account>). Every job I submit pends with QOSMaxJobsPerUserLimit, and my association is on reducequotablock-qos. I was over my 20 GB /lustre quota (27.4 GB), but since <date/time> I'm at 1.2 GB according to lfs quota -h -u $USER /lustre. For example, job <id> (debug-b40x4, 1 GPU) is still pending with QOSMaxJobsPerUserLimit.
+I'm on NVwulf (Slurm account <account>). Every job I submit pends with QOSMaxJobsPerUserLimit, and my association is on reducequotablock-qos. My home directory was over its 20 GB quota (27.4 GB), but since <date/time> it's at 1.2 GB (du -sh /lustre/nvwulf/home/$USER). For example, job <id> (debug-b40x4, 1 GPU) is still pending with QOSMaxJobsPerUserLimit.
 
 Could you lift the block, or tell me when it clears automatically?
 

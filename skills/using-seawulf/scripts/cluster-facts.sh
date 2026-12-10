@@ -26,13 +26,12 @@ assoc=$(sacctmgr -n -P show assoc user="$USER" format=Account,Partition,QOS 2> /
 echo "$assoc"
 if echo "$assoc" | grep -qi "block"; then
   echo "  WARNING: a blocking QOS is attached: jobs will pend with QOSMaxJobsPerUserLimit."
-  echo "  On NVwulf this follows going over the storage quota. Check the quota below; if it's under, ask RCI (references/getting-help.md)."
+  echo "  On NVwulf this follows home going over 20 GB. Check home's size below; if it's under, ask RCI (references/getting-help.md)."
 fi
 
 echo; echo "== your storage"
 if [ "$CLUSTER" = NVwulf ]; then
-  echo "(one quota over all of /lustre: home and scratch together; '*' after 'used' = over quota)"
-  lfs quota -h -u "$USER" /lustre 2> /dev/null | sed -n '2,3p'
+  echo "(the 20 GB quota counts only home (RCI); lfs quota is unreliable on NVwulf, so this is du)"
   du -sh "/lustre/nvwulf/home/$USER" "/lustre/nvwulf/scratch/$USER" 2> /dev/null
   projects=/lustre/nvwulf/projects
 else

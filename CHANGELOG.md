@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.4 (2026-12-10)
+
+- NVwulf: only home counts against the 20 GB quota; scratch and project space don't (RCI ticket #266023). `lfs quota` is unreliable there, so check home with `du`. This reverses 0.7.3's note that project-space files count.
+
 ## 0.7.3 (2026-12-08)
 
 - NVwulf: the b40 queues take jobs that ask for no GPU (RCI ticket #163988, verified), so downloads and other CPU-only work can run as a job there without `--gres`. RCI also approves downloads on the login node in `tmux`.
